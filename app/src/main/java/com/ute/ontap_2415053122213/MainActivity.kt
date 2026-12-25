@@ -1,20 +1,79 @@
 package com.ute.ontap_2415053122213
 
 import android.os.Bundle
+import android.widget.*
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.switchmaterial.SwitchMaterial
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var edtNguoiMuon: EditText
+    private lateinit var edtSoDienThoai: EditText
+    private lateinit var edtThietBi: EditText
+    private lateinit var edtSoLuong: EditText
+    private lateinit var rgLoai: RadioGroup
+    private lateinit var cbSac: CheckBox
+    private lateinit var swVeNha: SwitchMaterial
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+
+        edtNguoiMuon = findViewById(R.id.edtNguoiMuon)
+        edtSoDienThoai = findViewById(R.id.edtSoDienThoai)
+        edtThietBi = findViewById(R.id.edtThietBi)
+        edtSoLuong = findViewById(R.id.edtSoLuong)
+        rgLoai = findViewById(R.id.rgLoai)
+        cbSac = findViewById(R.id.cbSac)
+        swVeNha = findViewById(R.id.swVeNha)
+
+        findViewById<Button>(R.id.btnLuu).setOnClickListener { luuPhieu_2213() }
+    }
+
+    private fun luuPhieu_2213() {
+        val ten = edtNguoiMuon.text.toString().trim()
+        val sdt = edtSoDienThoai.text.toString().trim()
+        val thietBi = edtThietBi.text.toString().trim()
+        val soLuong = edtSoLuong.text.toString().trim().toIntOrNull()
+
+        if (ten.length !in 2..40) {
+            edtNguoiMuon.error = "Tên từ 2 đến 40 ký tự"
+            return
+        }
+        if (!sdt.matches(Regex("0\\d{9}"))) {
+            edtSoDienThoai.error = "Gồm 10 số, bắt đầu bằng 0"
+            return
+        }
+        if (thietBi.isEmpty()) {
+            edtThietBi.error = "Chưa nhập thiết bị"
+            return
+        }
+        if (soLuong == null || soLuong !in 1..5) {
+            edtSoLuong.error = "Số lượng từ 1 đến 5"
+            return
+        }
+        if (rgLoai.checkedRadioButtonId == -1) {
+            Toast.makeText(this, "Hãy chọn loại thiết bị", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        Toast.makeText(this, "Dữ liệu hợp lệ", Toast.LENGTH_SHORT).show()
+        xoaForm_2213()
+    }
+
+    private fun xoaForm_2213() {
+        listOf(edtNguoiMuon, edtSoDienThoai, edtThietBi, edtSoLuong).forEach { it.text.clear() }
+        rgLoai.clearCheck()
+        cbSac.isChecked = false
+        swVeNha.isChecked = false
     }
 }
