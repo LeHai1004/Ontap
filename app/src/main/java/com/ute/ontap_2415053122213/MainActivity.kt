@@ -7,6 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -66,8 +68,22 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, "Dữ liệu hợp lệ", Toast.LENGTH_SHORT).show()
+        val loai = findViewById<RadioButton>(rgLoai.checkedRadioButtonId).text.toString()
+        val phieu = PhieuMuon(
+            nguoiMuon_2213 = ten,
+            soDienThoai_2213 = sdt,
+            thietBi_2213 = thietBi,
+            loai_2213 = loai,
+            soLuong_2213 = soLuong,
+            kemSac_2213 = cbSac.isChecked,
+            veNha_2213 = swVeNha.isChecked
+        )
         xoaForm_2213()
+
+        lifecycleScope.launch {
+            AppDatabase.layDatabase(this@MainActivity).phieuDao().them(phieu)
+            Toast.makeText(this@MainActivity, "Đã lưu phiếu", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun xoaForm_2213() {
