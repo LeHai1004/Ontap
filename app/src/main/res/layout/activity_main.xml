@@ -115,7 +115,7 @@
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnLuu">
+        app:layout_constraintTop_toBottomOf="@id/fragmentThongKe">
 
         <RadioButton
             android:id="@+id/rbTatCa"
@@ -145,5 +145,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rgLoc" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentThongKe"
+        android:name="com.ute.ontap_2415053122213.ThongKeFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnLuu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
