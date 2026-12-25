@@ -56,6 +56,9 @@ class MainActivity : AppCompatActivity() {
             boLoc = id
             taiDanhSach_2213()
         }
+    }
+    override fun onResume() {
+        super.onResume()
         taiDanhSach_2213()
     }
     override fun onSaveInstanceState(outState: Bundle) {
@@ -118,6 +121,7 @@ class MainActivity : AppCompatActivity() {
     private fun taiDanhSach_2213() {
         lifecycleScope.launch {
             val tatCa = AppDatabase.layDatabase(this@MainActivity).phieuDao().layTatCa()
+            (supportFragmentManager.findFragmentById(R.id.fragmentThongKe) as ThongKeFragment).capNhat(tatCa)
             val ketQua = when (boLoc) {
                 R.id.rbDangMuon -> tatCa.filter { !it.daTra_2213 }
                 R.id.rbDaTra -> tatCa.filter { it.daTra_2213 }
