@@ -23,6 +23,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var swVeNha: SwitchMaterial
     private val phieuAdapter = PhieuAdapter()
 
+    private var boLoc = R.id.rbTatCa
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +49,18 @@ class MainActivity : AppCompatActivity() {
         val rv = findViewById<RecyclerView>(R.id.rvPhieu)
         rv.layoutManager = LinearLayoutManager(this)
         rv.adapter = phieuAdapter
+        boLoc = savedInstanceState?.getInt("boLoc") ?: R.id.rbTatCa
+        val rgLoc = findViewById<RadioGroup>(R.id.rgLoc)
+        rgLoc.check(boLoc)
+        rgLoc.setOnCheckedChangeListener { _, id ->
+            boLoc = id
+            taiDanhSach_2213()
+        }
         taiDanhSach_2213()
+    }
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("boLoc", boLoc)
     }
 
     private fun luuPhieu_2213() {
@@ -103,7 +117,13 @@ class MainActivity : AppCompatActivity() {
     }
     private fun taiDanhSach_2213() {
         lifecycleScope.launch {
-            phieuAdapter.capNhat(AppDatabase.layDatabase(this@MainActivity).phieuDao().layTatCa())
+            val tatCa = AppDatabase.layDatabase(this@MainActivity).phieuDao().layTatCa()
+            val ketQua = when (boLoc) {
+                R.id.rbDangMuon -> tatCa.filter { !it.daTra_2213 }
+                R.id.rbDaTra -> tatCa.filter { it.daTra_2213 }
+                else -> tatCa
+            }
+            phieuAdapter.capNhat(ketQua)
         }
     }
 }

@@ -107,6 +107,35 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/swVeNha" />
 
+    <RadioGroup
+        android:id="@+id/rgLoc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnLuu">
+
+        <RadioButton
+            android:id="@+id/rbTatCa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tất cả" />
+
+        <RadioButton
+            android:id="@+id/rbDangMuon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đang mượn" />
+
+        <RadioButton
+            android:id="@+id/rbDaTra"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đã trả" />
+    </RadioGroup>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPhieu"
         android:layout_width="0dp"
@@ -115,6 +144,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnLuu" />
+        app:layout_constraintTop_toBottomOf="@id/rgLoc" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
