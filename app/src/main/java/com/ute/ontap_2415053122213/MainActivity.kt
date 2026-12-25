@@ -7,6 +7,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
 
@@ -17,6 +21,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rgLoai: RadioGroup
     private lateinit var cbSac: CheckBox
     private lateinit var swVeNha: SwitchMaterial
+    private val phieuAdapter = PhieuAdapter()
+
+    private var boLoc = R.id.rbTatCa
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +46,21 @@ class MainActivity : AppCompatActivity() {
         swVeNha = findViewById(R.id.swVeNha)
 
         findViewById<Button>(R.id.btnLuu).setOnClickListener { luuPhieu_2213() }
+        val rv = findViewById<RecyclerView>(R.id.rvPhieu)
+        rv.layoutManager = LinearLayoutManager(this)
+        rv.adapter = phieuAdapter
+        boLoc = savedInstanceState?.getInt("boLoc") ?: R.id.rbTatCa
+        val rgLoc = findViewById<RadioGroup>(R.id.rgLoc)
+        rgLoc.check(boLoc)
+        rgLoc.setOnCheckedChangeListener { _, id ->
+            boLoc = id
+            taiDanhSach_2213()
+        }
+        taiDanhSach_2213()
+    }
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("boLoc", boLoc)
     }
 
     private fun luuPhieu_2213() {
@@ -66,8 +90,23 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, "Dữ liệu hợp lệ", Toast.LENGTH_SHORT).show()
+        val loai = findViewById<RadioButton>(rgLoai.checkedRadioButtonId).text.toString()
+        val phieu = PhieuMuon(
+            nguoiMuon_2213 = ten,
+            soDienThoai_2213 = sdt,
+            thietBi_2213 = thietBi,
+            loai_2213 = loai,
+            soLuong_2213 = soLuong,
+            kemSac_2213 = cbSac.isChecked,
+            veNha_2213 = swVeNha.isChecked
+        )
         xoaForm_2213()
+
+        lifecycleScope.launch {
+            AppDatabase.layDatabase(this@MainActivity).phieuDao().them(phieu)
+            taiDanhSach_2213()
+            Toast.makeText(this@MainActivity, "Đã lưu phiếu", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun xoaForm_2213() {
@@ -75,5 +114,16 @@ class MainActivity : AppCompatActivity() {
         rgLoai.clearCheck()
         cbSac.isChecked = false
         swVeNha.isChecked = false
+    }
+    private fun taiDanhSach_2213() {
+        lifecycleScope.launch {
+            val tatCa = AppDatabase.layDatabase(this@MainActivity).phieuDao().layTatCa()
+            val ketQua = when (boLoc) {
+                R.id.rbDangMuon -> tatCa.filter { !it.daTra_2213 }
+                R.id.rbDaTra -> tatCa.filter { it.daTra_2213 }
+                else -> tatCa
+            }
+            phieuAdapter.capNhat(ketQua)
+        }
     }
 }
