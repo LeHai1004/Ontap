@@ -9,6 +9,8 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.switchmaterial.SwitchMaterial
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,6 +21,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rgLoai: RadioGroup
     private lateinit var cbSac: CheckBox
     private lateinit var swVeNha: SwitchMaterial
+    private val phieuAdapter = PhieuAdapter()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +43,10 @@ class MainActivity : AppCompatActivity() {
         swVeNha = findViewById(R.id.swVeNha)
 
         findViewById<Button>(R.id.btnLuu).setOnClickListener { luuPhieu_2213() }
+        val rv = findViewById<RecyclerView>(R.id.rvPhieu)
+        rv.layoutManager = LinearLayoutManager(this)
+        rv.adapter = phieuAdapter
+        taiDanhSach_2213()
     }
 
     private fun luuPhieu_2213() {
@@ -82,6 +90,7 @@ class MainActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             AppDatabase.layDatabase(this@MainActivity).phieuDao().them(phieu)
+            taiDanhSach_2213()
             Toast.makeText(this@MainActivity, "Đã lưu phiếu", Toast.LENGTH_SHORT).show()
         }
     }
@@ -91,5 +100,10 @@ class MainActivity : AppCompatActivity() {
         rgLoai.clearCheck()
         cbSac.isChecked = false
         swVeNha.isChecked = false
+    }
+    private fun taiDanhSach_2213() {
+        lifecycleScope.launch {
+            phieuAdapter.capNhat(AppDatabase.layDatabase(this@MainActivity).phieuDao().layTatCa())
+        }
     }
 }
